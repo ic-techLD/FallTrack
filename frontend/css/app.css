@@ -1,0 +1,321 @@
+/* Trajectory Analyzer
+   Direcao visual: instrumento de medicao sobre papel milimetrado.
+   A midia e o unico elemento com cor forte; todo o resto fica discreto. */
+
+:root {
+  --paper: #eef1f4;
+  --card: #ffffff;
+  --grid: #dbe3ea;
+  --line: #c9d5de;
+  --ink: #12212b;
+  --muted: #5d6d79;
+  --cobalt: #1b4fa8;
+  --cobalt-soft: #e6edf8;
+  --signal: #e0641c;
+  --signal-soft: #fdefe4;
+  --ok: #1b7f5a;
+  --alert: #a8341a;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #20272d;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------------------------------------------------------- moldura */
+
+.device { display: grid; justify-items: center; gap: 14px; padding: 18px 12px; }
+
+.device__frame {
+  width: 402px;
+  height: 872px;
+  max-height: calc(100vh - 90px);
+  padding: 12px 6px;
+  border-radius: 46px;
+  background: linear-gradient(#2c343b, #171c21);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .45), inset 0 0 0 2px #3c464e;
+}
+
+.device__screen {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--paper);
+}
+
+.device__hint {
+  margin: 0;
+  max-width: 402px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #93a1ad;
+  text-align: center;
+}
+
+@media (max-width: 620px), (max-height: 760px) {
+  body { display: block; background: var(--paper); }
+  .device { padding: 0; }
+  .device__frame {
+    width: 100vw; height: 100dvh; max-height: none;
+    padding: 0; border-radius: 0; box-shadow: none; background: var(--paper);
+  }
+  .device__screen { border-radius: 0; }
+  .device__hint { display: none; }
+}
+
+/* ------------------------------------------------------- status bar */
+
+.statusbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 12px 20px 8px;
+  background: var(--paper);
+  font-size: 12px; color: var(--muted);
+}
+.statusbar__time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.statusbar__title { font-weight: 600; color: var(--ink); font-size: 13px; }
+.statusbar__state { font-size: 22px; line-height: 1; color: var(--line); }
+.statusbar__state.is-on { color: var(--ok); }
+.statusbar__state.is-off { color: var(--alert); }
+
+/* -------------------------------------------------------- conteudo */
+
+.app {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 18px 24px;
+  outline: none;
+}
+
+.screen { display: grid; gap: 16px; animation: rise .22s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+
+h1 { font-size: 25px; line-height: 1.2; margin: 8px 0 0; letter-spacing: -.02em; }
+h2 { font-size: 16px; margin: 0; letter-spacing: -.01em; }
+h3 { font-size: 13px; margin: 0; color: var(--muted); font-weight: 600; }
+p { margin: 0; line-height: 1.55; font-size: 14px; color: var(--muted); }
+
+.lead { font-size: 14px; color: var(--muted); }
+
+/* ---------------------------------------------------------- cartoes */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.card--flat { border-style: dashed; background: transparent; }
+
+.choice {
+  display: grid; grid-template-columns: 42px 1fr auto; align-items: center;
+  gap: 14px; width: 100%; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 14px 16px; font: inherit; color: inherit;
+}
+.choice:active { background: var(--cobalt-soft); }
+.choice svg { width: 26px; height: 26px; fill: none; stroke: var(--cobalt); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.choice strong { display: block; font-size: 15px; }
+.choice small { color: var(--muted); font-size: 12.5px; }
+.choice em { font-style: normal; color: var(--line); font-size: 20px; }
+
+/* ---------------------------------------------------------- botoes */
+
+.btn {
+  font: inherit; font-weight: 600; font-size: 15px;
+  padding: 13px 18px; border-radius: var(--r-sm);
+  border: 1px solid transparent; cursor: pointer;
+  background: var(--cobalt); color: #fff;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn--ghost { background: transparent; color: var(--cobalt); border-color: var(--line); }
+.btn--quiet { background: transparent; color: var(--muted); border-color: transparent; padding: 8px 4px; }
+.btn--danger { background: transparent; color: var(--alert); border-color: var(--line); }
+.btn--wide { width: 100%; }
+.btn-row { display: flex; gap: 10px; }
+.btn-row .btn { flex: 1; }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 13px; padding: 8px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  cursor: pointer;
+}
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ------------------------------------------------- editor de midia */
+
+.stage {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 20px),
+    #f7f9fb;
+  border: 1px solid var(--line);
+  touch-action: none;
+}
+.stage__media { display: block; width: 100%; height: auto; }
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.timeline { display: grid; gap: 8px; }
+.timeline__row { display: flex; align-items: center; gap: 10px; }
+.timeline input[type=range] { flex: 1; accent-color: var(--cobalt); }
+.timeline__time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 96px; text-align: right; }
+
+.iconbtn {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  cursor: pointer; color: var(--ink); font-size: 15px;
+}
+.iconbtn:active { background: var(--cobalt-soft); }
+
+/* --------------------------------------------------------- valores */
+
+.readout { display: grid; gap: 2px; }
+.readout__label { font-size: 12px; color: var(--muted); }
+.readout__value { font-family: var(--mono); font-size: 17px; font-variant-numeric: tabular-nums; }
+.readout__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+
+.tag {
+  display: inline-block; font-size: 10.5px; letter-spacing: .04em;
+  padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px;
+}
+.tag--informado { background: var(--cobalt-soft); color: var(--cobalt); }
+.tag--medido { background: #e4f2ec; color: var(--ok); }
+.tag--estimado { background: var(--signal-soft); color: #a4491a; }
+.tag--ausente { background: #eef1f4; color: var(--muted); }
+
+.checkline { display: flex; gap: 9px; align-items: baseline; font-size: 13.5px; }
+.checkline b { font-weight: 600; }
+.checkline span { color: var(--muted); }
+.checkline i { font-style: normal; }
+.checkline i.ok { color: var(--ok); }
+.checkline i.no { color: var(--signal); }
+
+.meter { height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--cobalt); }
+
+/* ------------------------------------------------------ formulario */
+
+.field { display: grid; gap: 6px; }
+.field label { font-size: 12.5px; color: var(--muted); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: 15px; padding: 11px 12px;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--card); color: var(--ink); width: 100%;
+}
+.field input:focus-visible, .field select:focus-visible, .btn:focus-visible,
+.choice:focus-visible, .chip:focus-visible, .iconbtn:focus-visible {
+  outline: 2px solid var(--cobalt); outline-offset: 2px;
+}
+.field__unit { position: relative; }
+.field__unit span {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; color: var(--muted); pointer-events: none;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* --------------------------------------------------------- avisos */
+
+.note {
+  border-left: 3px solid var(--signal); background: var(--signal-soft);
+  padding: 11px 13px; border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13px; line-height: 1.5; color: #7d3612;
+}
+.note--info { border-color: var(--cobalt); background: var(--cobalt-soft); color: #17356b; }
+.empty { text-align: center; padding: 40px 20px; display: grid; gap: 10px; }
+
+/* ------------------------------------------------------- navegacao */
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line); background: var(--card);
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+}
+.tab {
+  display: grid; justify-items: center; gap: 3px;
+  font: inherit; font-size: 11px; color: var(--muted);
+  background: none; border: 0; cursor: pointer; padding: 5px 0;
+}
+.tab svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tab.is-active { color: var(--cobalt); }
+
+.crumbs { display: flex; gap: 5px; align-items: center; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.crumbs b { color: var(--ink); font-weight: 600; }
+
+.backlink { background: none; border: 0; font: inherit; font-size: 13px; color: var(--cobalt); cursor: pointer; padding: 6px 0; text-align: left; }
+
+/* --------------------------------------------------------- graficos */
+
+.chart { display: grid; gap: 6px; }
+.chart canvas { width: 100%; height: 210px; display: block; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 2px; margin-right: 5px; vertical-align: 3px; }
+
+.list { display: grid; gap: 10px; }
+.list__item {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 13px 15px; cursor: pointer; text-align: left; font: inherit; color: inherit;
+}
+.list__item small { color: var(--muted); font-size: 12px; }
+
+/* ----------------------------------------------------------- toast */
+
+.toast {
+  position: fixed; left: 50%; bottom: 104px; transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px;
+  font-size: 13.5px; max-width: 340px; opacity: 0; pointer-events: none;
+  transition: opacity .18s, transform .18s; z-index: 50; line-height: 1.45;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ------------------------------------------------------------ sheet */
+
+/* o atributo hidden precisa vencer o display:grid abaixo, senao o fundo
+   invisivel da folha cobre a tela inteira e engole todos os toques */
+.sheet[hidden] { display: none; }
+
+.sheet { position: fixed; inset: 0; z-index: 60; display: grid; align-items: end; }
+.sheet__backdrop { position: absolute; inset: 0; background: rgba(18, 33, 43, .45); }
+.sheet__panel {
+  position: relative; background: var(--card); border-radius: 20px 20px 0 0;
+  padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+  display: grid; gap: 14px; width: min(402px, 100%); margin: 0 auto;
+  animation: slideup .2s ease-out;
+}
+@keyframes slideup { from { transform: translateY(100%); } }
+.sheet__actions { display: flex; gap: 10px; }
+.sheet__actions .btn { flex: 1; }
+
+.spinner {
+  width: 20px; height: 20px; border: 2px solid var(--grid);
+  border-top-color: var(--cobalt); border-radius: 50%;
+  animation: spin .7s linear infinite; margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
