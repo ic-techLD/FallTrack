@@ -1,0 +1,67 @@
+/* Tokens de design. Paleta restrita: um laranja de sinal sobre neutros quentes. */
+
+:root {
+  --font-display: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-xxl: 2.25rem;
+
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #ebe9e3;
+  --text: #1a1c1e;
+  --text-muted: #5a5f64;
+  --border: #d8d5cd;
+  --border-strong: #b9b5ab;
+  --accent: #c2410c;
+  --accent-strong: #9a3412;
+  --accent-soft: #fbe6da;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --danger-soft: #fde4e1;
+  --focus: #1d4ed8;
+  --chart-ink: #1a1c1e;
+  --chart-muted: #8a8f94;
+  --chart-grid: #e4e1da;
+  --overlay-dim: rgba(16, 17, 18, 0.45);
+}
+
+:root[data-theme="dark"] {
+  --bg: #111314;
+  --surface: #181b1d;
+  --surface-2: #202427;
+  --text: #ebe8e2;
+  --text-muted: #9ba1a6;
+  --border: #2c3135;
+  --border-strong: #41474c;
+  --accent: #ff8a4c;
+  --accent-strong: #ffb089;
+  --accent-soft: #3a2418;
+  --on-accent: #1a0d05;
+  --danger: #ff6b5e;
+  --danger-soft: #3a1714;
+  --focus: #8ab4ff;
+  --chart-ink: #ebe8e2;
+  --chart-muted: #7c8287;
+  --chart-grid: #262a2d;
+  --overlay-dim: rgba(0, 0, 0, 0.55);
+}
