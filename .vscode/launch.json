@@ -1,55 +1,23 @@
 {
-  // F5 abre a janela de celular. Escolha outro aparelho no menu suspenso
-  // ao lado do botao de play, na aba "Executar e Depurar".
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Celular: iPhone 15",
+      "name": "Backend (FastAPI com depurador)",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/run_app.py",
-      "console": "integratedTerminal",
-      "justMyCode": true
-    },
-    {
-      "name": "Celular: Pixel 8",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/run_app.py",
-      "args": ["--device", "pixel8"],
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Celular: tela pequena (iPhone SE)",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/run_app.py",
-      "args": ["--device", "se"],
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Celular: com inspetor de elementos",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/run_app.py",
-      "args": ["--debug"],
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Servidor apenas (aba do VS Code ou navegador)",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/run.py",
-      "args": ["--no-browser"],
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Testes",
-      "type": "debugpy",
-      "request": "launch",
-      "module": "pytest",
-      "args": ["tests/", "-v"],
-      "console": "integratedTerminal"
+      "module": "uvicorn",
+      "args": [
+        "falltrack.api.app_factory:create_app",
+        "--factory",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "justMyCode": true,
+      "env": { "FALLTRACK_LOG_JSON": "false" }
     }
   ]
 }

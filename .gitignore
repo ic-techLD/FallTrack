@@ -1,10 +1,26 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
-data/media/*
-data/analyses/*
-!data/media/.gitkeep
-!data/analyses/.gitkeep
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Dados locais e segredos
+data/
+.env
+*.local
+
+# Sistema e editores
 .DS_Store
+Thumbs.db
+
+# Vídeos gerados para teste
+falltrack-sintetico.mp4

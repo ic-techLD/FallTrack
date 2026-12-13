@@ -1,39 +1,30 @@
 {
-  // Ctrl+Shift+P -> "Tasks: Run Task"
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Instalar dependencias",
+      "label": "FallTrack: instalar",
       "type": "shell",
-      "command": "${command:python.interpreterPath} -m pip install -r requirements.txt",
+      "command": "python scripts/dev.py setup",
       "problemMatcher": []
     },
     {
-      "label": "Rodar testes",
+      "label": "FallTrack: rodar (dev)",
       "type": "shell",
-      "command": "${command:python.interpreterPath} -m pytest tests/ -v",
-      "group": { "kind": "test", "isDefault": true },
-      "problemMatcher": []
-    },
-    {
-      "label": "Abrir como celular",
-      "type": "shell",
-      "command": "${command:python.interpreterPath} run_app.py",
-      "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": []
-    },
-    {
-      "label": "Testar camera e midia",
-      "type": "shell",
-      "command": "${command:python.interpreterPath} scripts/check_media.py",
-      "problemMatcher": []
-    },
-    {
-      "label": "Servidor para a aba interna do VS Code",
-      "detail": "Depois rode: Ctrl+Shift+P -> Simple Browser: Show -> http://127.0.0.1:8000",
-      "type": "shell",
-      "command": "${command:python.interpreterPath} run.py --no-browser",
+      "command": "python scripts/dev.py dev",
       "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "FallTrack: verificações",
+      "type": "shell",
+      "command": "python scripts/dev.py check",
+      "problemMatcher": []
+    },
+    {
+      "label": "FallTrack: testes",
+      "type": "shell",
+      "command": "python scripts/dev.py test",
+      "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
     }
   ]

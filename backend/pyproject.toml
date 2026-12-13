@@ -1,0 +1,83 @@
+[project]
+name = "falltrack"
+version = "0.2.0"
+description = "Análise de trajetória de objetos em queda a partir de vídeo."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.6",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.4",
+    "pydantic-settings>=2.7.0",
+    "opencv-python-headless>=4.10.0.84",
+    "numpy>=2.1.3",
+    "scipy>=1.14.1",
+    "matplotlib>=3.9.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.1",
+    "ruff>=0.8.4",
+    "mypy>=1.14.0",
+    "scipy-stubs>=1.14.1.6",
+    "pip-audit>=2.7.3",
+    "pre-commit>=4.0.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/falltrack"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "S", "PTH", "RUF", "C4", "PL"]
+ignore = [
+    "PLR0913", # casos de uso recebem varias dependencias injetadas
+    "PLR0917", # idem, para parametros posicionais
+    "PLR2004", # limites numericos ficam em constantes nomeadas quando relevantes
+    "RUF001",  # textos em portugues usam caracteres acentuados
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+"src/falltrack/infrastructure/security/subprocess_runner.py" = ["S603"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+packages = ["falltrack"]
+
+[[tool.mypy.overrides]]
+module = ["cv2", "cv2.*", "matplotlib", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["falltrack"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
